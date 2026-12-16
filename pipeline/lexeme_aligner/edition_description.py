@@ -53,6 +53,20 @@ def describe(iso: str, edition: str, entry: dict, measured_on: dict | None = Non
     own rule notes (`measured_on` is no longer read)."""
     src = entry.get("source")
     if isinstance(src, str):                              # a layer made by a model (Jev), never by people
+        if entry.get("made_by") and isinstance(entry.get("text"), dict):   # a reference alignment made by an LLM service (2026-12-15)
+            tsrc = entry["text"].get("source") or {}
+            title = _titles().get(tsrc.get("edition", "")) if tsrc.get("provider") == "bible.helloao.org" else None
+            name = (title or {}).get("englishName") or (title or {}).get("name") or f"text {entry['text'].get('edition', '')}"
+            cov = entry.get("coverage") or {}
+            scope = (f"a sample of {cov['verses']:,} New Testament verses (every other verse is empty)" if "sample" in cov.get("kind", "")
+                     else "the whole New Testament")
+            nts = (entry.get("nt_source") or {}).get("edition")
+            link = (f"linked to {NT_SOURCES.get(nts, nts)} (bcv-commons/hebrew-nt-source, {nts}), not to the Greek"
+                    if entry.get("index", "_index") != "_index" and nts else "linked to the source text")
+            lic = f" Licence of this layer: {entry['licence']}." if entry.get("licence") else ""
+            return (f"{language_name(iso, title)}: {name}, a REFERENCE alignment made by an LLM service; no person has checked it. "
+                    f"{scope[0].upper() + scope[1:]}, {link}, by whole words. Each link says whether the service gave it from both "
+                    f"sides or one, with its probability (meta channel `jev2`).{lic}")
         return (f"{language_name(iso)}: {edition}, an alignment layer made by a language model, not by people; read it as a "
                 f"reference of that kind (see the dataset card).")
     src = src or {}

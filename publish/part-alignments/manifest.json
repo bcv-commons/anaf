@@ -65711,6 +65711,100 @@
           "versification": "eng",
           "versification_nt": []
         },
+        "lug-hm_bib+llm+jev2": {
+          "books": {
+            "1CO": "1CO_8fbe5b18.json",
+            "1JN": "1JN_a18d1cb0.json",
+            "1PE": "1PE_ffaf12f1.json",
+            "1TH": "1TH_d2a90ac6.json",
+            "1TI": "1TI_784c1954.json",
+            "2CO": "2CO_f196a906.json",
+            "2JN": "2JN_05249ba2.json",
+            "2PE": "2PE_2e500e2b.json",
+            "2TH": "2TH_29d86f8b.json",
+            "2TI": "2TI_9c602436.json",
+            "3JN": "3JN_92aad4df.json",
+            "ACT": "ACT_b027c2fd.json",
+            "COL": "COL_5458ab53.json",
+            "EPH": "EPH_542ad37b.json",
+            "GAL": "GAL_19db27be.json",
+            "HEB": "HEB_8fd7e823.json",
+            "JAS": "JAS_e6177daa.json",
+            "JHN": "JHN_5eb9b093.json",
+            "JUD": "JUD_746b7459.json",
+            "LUK": "LUK_a5eb2fcc.json",
+            "MAT": "MAT_e18cd914.json",
+            "MRK": "MRK_8d16a9d8.json",
+            "PHM": "PHM_7de1566d.json",
+            "PHP": "PHP_d596a6a0.json",
+            "REV": "REV_a0c94d7d.json",
+            "ROM": "ROM_f965a4a4.json",
+            "TIT": "TIT_960c8294.json"
+          },
+          "channels": {
+            "conf": "2 = at least one link of the entry was given from both directions, 1 = one direction only",
+            "hnone": "srcOrds the service linked from the target side while, asked from the Hebrew side, it gave them no target word",
+            "jev2": "per link srcOrd:target:side:p[:k]; side b = given from both directions, h = from the Hebrew side only, t = from the target side only; p = the service's probability in hundredths; k = which part id of a joined token",
+            "tnone": "target positions the service judged to render no Hebrew part"
+          },
+          "coverage": {
+            "kind": "whole New Testament",
+            "of": 7954,
+            "verses": 7951
+          },
+          "index": "_index-heb_scg",
+          "licence": "CC BY-SA 4.0",
+          "licence_note": "the layer follows the licence of its text (the dataset's other files are CC BY 4.0)",
+          "links_at": "the index's tokens (level-1 parts); written on the part's stem piece (kind whole / stem / fused, else its first piece)",
+          "made_by": "an LLM service (TypeSafe Jev), asked from both sides (from each Hebrew part for its target word, from each target word for its Hebrew part); no person has checked these links",
+          "name": "jev2",
+          "nt_source": {
+            "dataset": "bcv-commons/hebrew-nt-source",
+            "edition": "heb_scg",
+            "licence": "CC BY 4.0",
+            "new_lexemes": "33a41b5bfcf24c28b55274119297f0e6327f3ab51ed22318bb71001b1c8952e4",
+            "part_ids": "Salkinson's mended table; 29 words cut anew against v0.1-v0.4 (heb_scg/id_map_v0.4.tsv)",
+            "parts": "027aa08a1be5acc0f5f4fd0ccd2aec9da099b87d01bdc3061852b166a5d517a0",
+            "revision": "58c4a5a8c107b78d28a6f5dbaa76c25b7be42c61",
+            "tag": "v0.6",
+            "units": "tokens = level-1 parts, units = level-2 pieces",
+            "verse_keys": "greek",
+            "verse_map": "deca10b5d55f92976a0fef802b5bf322067072ca6a4c6e0f2a7a1e2e6a1c8093",
+            "words": "7ed003d334c60d7f522e27ea40b749356bff3e4caf17531cad199700591453ed"
+          },
+          "reference": {
+            "carried": {
+              "links: carried": 148923,
+              "links: left out, changed at v0.2 (merged)": 27,
+              "links: left out, changed at v0.2 (moved)": 1821,
+              "links: left out, changed at v0.2 (split)": 177,
+              "links: left out, changed at v0.6": 46,
+              "none: carried": 49071,
+              "none: left out, changed at v0.2 (merged)": 8,
+              "none: left out, changed at v0.2 (moved)": 462,
+              "none: left out, changed at v0.2 (split)": 17,
+              "none: left out, changed at v0.6": 6
+            },
+            "file": "lug_bib.heb_scg.jev2.links.v06.json",
+            "ids": "hebrew-nt-source v0.6",
+            "sha256": "9a983db6c91b6135b25e6356507ee3e5b79c6f800c8abfdea07c8169d9d5e602"
+          },
+          "source": "llm",
+          "tag": "lug_bib",
+          "text": {
+            "edition": "lug_bib",
+            "source": {
+              "edition": "lug_bib",
+              "license_url": "https://ebible.org/Scriptures/details.php?id=lug",
+              "provider": "bible.helloao.org"
+            }
+          },
+          "tokenizer_version": 3,
+          "unit_ids": "scg:",
+          "verse_map": "_versification_eng+heb_scg.json",
+          "versification": "eng",
+          "versification_nt": []
+        },
         "lug_bib": {
           "books": {
             "1CH": "1CH_c8bc422c.json",
@@ -79676,6 +79770,102 @@
             "provider": "bible.helloao.org"
           },
           "tag": "nde_bib",
+          "tokenizer_version": 3,
+          "unit_ids": "scg:",
+          "verse_map": "_versification_eng+REV12-17esv+heb_scg.json",
+          "versification": "eng",
+          "versification_nt": [
+            "REV12-17esv"
+          ]
+        },
+        "nde-hm_bib+llm+jev2": {
+          "books": {
+            "1CO": "1CO_9e09ab9d.json",
+            "1JN": "1JN_d7180e86.json",
+            "1PE": "1PE_54718358.json",
+            "1TH": "1TH_c26b7879.json",
+            "1TI": "1TI_c6c08aee.json",
+            "2CO": "2CO_36c9c2d7.json",
+            "2JN": "2JN_17d2a13a.json",
+            "2PE": "2PE_082a2e06.json",
+            "2TH": "2TH_6fb5e317.json",
+            "2TI": "2TI_182865f2.json",
+            "3JN": "3JN_714d2e02.json",
+            "ACT": "ACT_94a7071b.json",
+            "COL": "COL_95fcef0a.json",
+            "EPH": "EPH_5c97c15e.json",
+            "GAL": "GAL_121e82f4.json",
+            "HEB": "HEB_34d995dd.json",
+            "JAS": "JAS_1feff5de.json",
+            "JHN": "JHN_9b2042a2.json",
+            "JUD": "JUD_ba688872.json",
+            "LUK": "LUK_5e04dc60.json",
+            "MAT": "MAT_0989d2e1.json",
+            "MRK": "MRK_8d1a8569.json",
+            "PHM": "PHM_c41e7953.json",
+            "PHP": "PHP_53a88592.json",
+            "REV": "REV_7d9c420f.json",
+            "ROM": "ROM_208f82cc.json",
+            "TIT": "TIT_bf400e77.json"
+          },
+          "channels": {
+            "conf": "2 = at least one link of the entry was given from both directions, 1 = one direction only",
+            "hnone": "srcOrds the service linked from the target side while, asked from the Hebrew side, it gave them no target word",
+            "jev2": "per link srcOrd:target:side:p[:k]; side b = given from both directions, h = from the Hebrew side only, t = from the target side only; p = the service's probability in hundredths; k = which part id of a joined token",
+            "tnone": "target positions the service judged to render no Hebrew part"
+          },
+          "coverage": {
+            "kind": "a sample of verses; every other verse has an empty row",
+            "of": 7954,
+            "verses": 1999
+          },
+          "index": "_index-heb_scg",
+          "licence": "CC BY-SA 4.0",
+          "licence_note": "the layer follows the licence of its text (the dataset's other files are CC BY 4.0)",
+          "links_at": "the index's tokens (level-1 parts); written on the part's stem piece (kind whole / stem / fused, else its first piece)",
+          "made_by": "an LLM service (TypeSafe Jev), asked from both sides (from each Hebrew part for its target word, from each target word for its Hebrew part); no person has checked these links",
+          "name": "jev2",
+          "nt_source": {
+            "dataset": "bcv-commons/hebrew-nt-source",
+            "edition": "heb_scg",
+            "licence": "CC BY 4.0",
+            "new_lexemes": "33a41b5bfcf24c28b55274119297f0e6327f3ab51ed22318bb71001b1c8952e4",
+            "part_ids": "Salkinson's mended table; 29 words cut anew against v0.1-v0.4 (heb_scg/id_map_v0.4.tsv)",
+            "parts": "027aa08a1be5acc0f5f4fd0ccd2aec9da099b87d01bdc3061852b166a5d517a0",
+            "revision": "58c4a5a8c107b78d28a6f5dbaa76c25b7be42c61",
+            "tag": "v0.6",
+            "units": "tokens = level-1 parts, units = level-2 pieces",
+            "verse_keys": "greek",
+            "verse_map": "deca10b5d55f92976a0fef802b5bf322067072ca6a4c6e0f2a7a1e2e6a1c8093",
+            "words": "7ed003d334c60d7f522e27ea40b749356bff3e4caf17531cad199700591453ed"
+          },
+          "reference": {
+            "carried": {
+              "links: carried": 34086,
+              "links: left out, changed at v0.2 (merged)": 6,
+              "links: left out, changed at v0.2 (moved)": 455,
+              "links: left out, changed at v0.2 (split)": 40,
+              "links: left out, changed at v0.6": 10,
+              "none: carried": 12594,
+              "none: left out, changed at v0.2 (merged)": 2,
+              "none: left out, changed at v0.2 (moved)": 90,
+              "none: left out, changed at v0.2 (split)": 3,
+              "none: left out, changed at v0.6": 2
+            },
+            "file": "nde_bib.heb_scg.jev2.links.v06.json",
+            "ids": "hebrew-nt-source v0.6",
+            "sha256": "8204a9b8356d6ed942467b78d681d709a0f7bd3859c8000b89c8d0a6b7f9b96e"
+          },
+          "source": "llm",
+          "tag": "nde_bib",
+          "text": {
+            "edition": "nde_bib",
+            "source": {
+              "edition": "nde_bib",
+              "license_url": "https://ebible.org/Scriptures/details.php?id=nde",
+              "provider": "bible.helloao.org"
+            }
+          },
           "tokenizer_version": 3,
           "unit_ids": "scg:",
           "verse_map": "_versification_eng+REV12-17esv+heb_scg.json",
@@ -107488,6 +107678,99 @@
     },
     "swh": {
       "editions": {
+        "swh-hm_bib+llm+jev2": {
+          "books": {
+            "1CO": "1CO_4cf09970.json",
+            "1JN": "1JN_80e9554f.json",
+            "1PE": "1PE_defc2e06.json",
+            "1TH": "1TH_440b3345.json",
+            "1TI": "1TI_0737779a.json",
+            "2CO": "2CO_95ff7d96.json",
+            "2JN": "2JN_9aea1fbd.json",
+            "2PE": "2PE_da41f557.json",
+            "2TH": "2TH_0d748695.json",
+            "2TI": "2TI_12f24ada.json",
+            "3JN": "3JN_ce7d7f8a.json",
+            "ACT": "ACT_7fd30c17.json",
+            "COL": "COL_2dde15b8.json",
+            "EPH": "EPH_6c0c6abb.json",
+            "GAL": "GAL_315a7642.json",
+            "HEB": "HEB_6c10dd90.json",
+            "JHN": "JHN_e878091a.json",
+            "JUD": "JUD_6e9ddb0e.json",
+            "LUK": "LUK_d072e600.json",
+            "MAT": "MAT_990be403.json",
+            "PHM": "PHM_c91a1f98.json",
+            "PHP": "PHP_a2b75a6d.json",
+            "REV": "REV_3fcbabc9.json",
+            "ROM": "ROM_d979ca28.json",
+            "TIT": "TIT_64fcd01d.json"
+          },
+          "channels": {
+            "conf": "2 = at least one link of the entry was given from both directions, 1 = one direction only",
+            "hnone": "srcOrds the service linked from the target side while, asked from the Hebrew side, it gave them no target word",
+            "jev2": "per link srcOrd:target:side:p[:k]; side b = given from both directions, h = from the Hebrew side only, t = from the target side only; p = the service's probability in hundredths; k = which part id of a joined token",
+            "tnone": "target positions the service judged to render no Hebrew part"
+          },
+          "coverage": {
+            "kind": "a sample of verses; every other verse has an empty row",
+            "of": 7168,
+            "verses": 1999
+          },
+          "index": "_index-heb_scg",
+          "licence": "CC BY-SA 4.0",
+          "licence_note": "the layer follows the licence of its text (the dataset's other files are CC BY 4.0)",
+          "links_at": "the index's tokens (level-1 parts); written on the part's stem piece (kind whole / stem / fused, else its first piece)",
+          "made_by": "an LLM service (TypeSafe Jev), asked from both sides (from each Hebrew part for its target word, from each target word for its Hebrew part); no person has checked these links",
+          "name": "jev2",
+          "nt_source": {
+            "dataset": "bcv-commons/hebrew-nt-source",
+            "edition": "heb_scg",
+            "licence": "CC BY 4.0",
+            "new_lexemes": "33a41b5bfcf24c28b55274119297f0e6327f3ab51ed22318bb71001b1c8952e4",
+            "part_ids": "Salkinson's mended table; 29 words cut anew against v0.1-v0.4 (heb_scg/id_map_v0.4.tsv)",
+            "parts": "027aa08a1be5acc0f5f4fd0ccd2aec9da099b87d01bdc3061852b166a5d517a0",
+            "revision": "58c4a5a8c107b78d28a6f5dbaa76c25b7be42c61",
+            "tag": "v0.6",
+            "units": "tokens = level-1 parts, units = level-2 pieces",
+            "verse_keys": "greek",
+            "verse_map": "deca10b5d55f92976a0fef802b5bf322067072ca6a4c6e0f2a7a1e2e6a1c8093",
+            "words": "7ed003d334c60d7f522e27ea40b749356bff3e4caf17531cad199700591453ed"
+          },
+          "reference": {
+            "carried": {
+              "links: carried": 38741,
+              "links: left out, changed at v0.2 (merged)": 9,
+              "links: left out, changed at v0.2 (moved)": 556,
+              "links: left out, changed at v0.2 (split)": 33,
+              "links: left out, changed at v0.6": 16,
+              "none: carried": 10123,
+              "none: left out, changed at v0.2 (moved)": 92,
+              "none: left out, changed at v0.2 (split)": 6,
+              "none: left out, changed at v0.6": 2
+            },
+            "file": "swh_bib.heb_scg.jev2.links.v06.json",
+            "ids": "hebrew-nt-source v0.6",
+            "sha256": "3e0de532a079296af5c0f24ff43aa1d0a51717abb6d7249d4658bc824f1ee3a1"
+          },
+          "source": "llm",
+          "tag": "swh_bib",
+          "text": {
+            "edition": "swh_bib",
+            "source": {
+              "edition": "swh_bib",
+              "license_url": "https://ebible.org/Scriptures/details.php?id=swhonen",
+              "provider": "bible.helloao.org"
+            }
+          },
+          "tokenizer_version": 3,
+          "unit_ids": "scg:",
+          "verse_map": "_versification_eng+REV12-17+heb_scg.json",
+          "versification": "eng",
+          "versification_nt": [
+            "REV12-17"
+          ]
+        },
         "swh-hm_ulb": {
           "books": {
             "1CO": "1CO_d61e009d.json",
@@ -107573,6 +107856,100 @@
             "provider": "bible.helloao.org"
           },
           "tag": "swh_ulb",
+          "tokenizer_version": 3,
+          "unit_ids": "scg:",
+          "verse_map": "_versification_eng+heb_scg.json",
+          "versification": "eng",
+          "versification_nt": []
+        },
+        "swh-hm_ulb+llm+jev2": {
+          "books": {
+            "1CO": "1CO_d61e009d.json",
+            "1JN": "1JN_5eb3da3e.json",
+            "1PE": "1PE_4d9d8ef8.json",
+            "1TH": "1TH_f089b508.json",
+            "1TI": "1TI_afe3a1b0.json",
+            "2CO": "2CO_2cb289bb.json",
+            "2JN": "2JN_2bf834ca.json",
+            "2PE": "2PE_2f97f153.json",
+            "2TH": "2TH_844afd66.json",
+            "2TI": "2TI_09ec9444.json",
+            "3JN": "3JN_c2e82cda.json",
+            "ACT": "ACT_6a5a5a52.json",
+            "COL": "COL_3e716332.json",
+            "EPH": "EPH_39d9e4c3.json",
+            "GAL": "GAL_cd735e32.json",
+            "HEB": "HEB_b36d07fc.json",
+            "JAS": "JAS_d76f882c.json",
+            "JHN": "JHN_a2580cac.json",
+            "JUD": "JUD_2dffde30.json",
+            "LUK": "LUK_120cafd2.json",
+            "MAT": "MAT_cacae907.json",
+            "MRK": "MRK_6daca294.json",
+            "PHM": "PHM_9beadb56.json",
+            "PHP": "PHP_4090c8fa.json",
+            "REV": "REV_2527bd03.json",
+            "ROM": "ROM_266cc6ab.json",
+            "TIT": "TIT_be4956e2.json"
+          },
+          "channels": {
+            "conf": "2 = at least one link of the entry was given from both directions, 1 = one direction only",
+            "hnone": "srcOrds the service linked from the target side while, asked from the Hebrew side, it gave them no target word",
+            "jev2": "per link srcOrd:target:side:p[:k]; side b = given from both directions, h = from the Hebrew side only, t = from the target side only; p = the service's probability in hundredths; k = which part id of a joined token",
+            "tnone": "target positions the service judged to render no Hebrew part"
+          },
+          "coverage": {
+            "kind": "whole New Testament",
+            "of": 7954,
+            "verses": 7951
+          },
+          "index": "_index-heb_scg",
+          "licence": "CC BY-SA 4.0",
+          "licence_note": "the layer follows the licence of its text (the dataset's other files are CC BY 4.0)",
+          "links_at": "the index's tokens (level-1 parts); written on the part's stem piece (kind whole / stem / fused, else its first piece)",
+          "made_by": "an LLM service (TypeSafe Jev), asked from both sides (from each Hebrew part for its target word, from each target word for its Hebrew part); no person has checked these links",
+          "name": "jev2",
+          "nt_source": {
+            "dataset": "bcv-commons/hebrew-nt-source",
+            "edition": "heb_scg",
+            "licence": "CC BY 4.0",
+            "new_lexemes": "33a41b5bfcf24c28b55274119297f0e6327f3ab51ed22318bb71001b1c8952e4",
+            "part_ids": "Salkinson's mended table; 29 words cut anew against v0.1-v0.4 (heb_scg/id_map_v0.4.tsv)",
+            "parts": "027aa08a1be5acc0f5f4fd0ccd2aec9da099b87d01bdc3061852b166a5d517a0",
+            "revision": "58c4a5a8c107b78d28a6f5dbaa76c25b7be42c61",
+            "tag": "v0.6",
+            "units": "tokens = level-1 parts, units = level-2 pieces",
+            "verse_keys": "greek",
+            "verse_map": "deca10b5d55f92976a0fef802b5bf322067072ca6a4c6e0f2a7a1e2e6a1c8093",
+            "words": "7ed003d334c60d7f522e27ea40b749356bff3e4caf17531cad199700591453ed"
+          },
+          "reference": {
+            "carried": {
+              "links: carried": 153233,
+              "links: left out, changed at v0.2 (merged)": 27,
+              "links: left out, changed at v0.2 (moved)": 1884,
+              "links: left out, changed at v0.2 (split)": 174,
+              "links: left out, changed at v0.6": 46,
+              "none: carried": 40322,
+              "none: left out, changed at v0.2 (merged)": 6,
+              "none: left out, changed at v0.2 (moved)": 370,
+              "none: left out, changed at v0.2 (split)": 14,
+              "none: left out, changed at v0.6": 5
+            },
+            "file": "swh_ulb.heb_scg.jev2.links.v06.json",
+            "ids": "hebrew-nt-source v0.6",
+            "sha256": "97c3060a66a1124ee7205ae77b54e1c6764f368c284dfe238b9d8417b402f025"
+          },
+          "source": "llm",
+          "tag": "swh_ulb",
+          "text": {
+            "edition": "swh_ulb",
+            "source": {
+              "edition": "swh_ulb",
+              "license_url": "https://ebible.org/Scriptures/details.php?id=swhulb",
+              "provider": "bible.helloao.org"
+            }
+          },
           "tokenizer_version": 3,
           "unit_ids": "scg:",
           "verse_map": "_versification_eng+heb_scg.json",

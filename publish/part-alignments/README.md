@@ -167,6 +167,37 @@ unit ids: the book names and verse keys are the same in both folders, so nothing
   paired, so the units of the second Hebrew verse have no target words there.
 - Such an edition holds the 27 NT books only. The Old Testament of the same translation is in its regular edition.
 
+## Reference layers made by an LLM service (`+llm+jev2`)
+
+Four layers hold alignments that a paid LLM service (TypeSafe Jev) made, not our aligner: **no person has checked them.** We use them as
+measuring sticks for our own links, and publish them so that others can do the same. Read them as a reference of that kind, not as a
+better edition.
+
+| layer | text | covers | links |
+|---|---|---|---|
+| `s/swh/swh-hm_ulb+llm+jev2` | Swahili Unlocked Literal Bible (`swh_ulb`) | the whole New Testament | 153,158 |
+| `l/lug/lug-hm_bib+llm+jev2` | the Luganda text of `lug_bib` | the whole New Testament | 148,836 |
+| `n/nde/nde-hm_bib+llm+jev2` | the Ndebele text of `nde_bib` | a sample of 1,999 verses | 34,064 |
+| `s/swh/swh-hm_bib+llm+jev2` | Kiswahili Contemporary Version (`swh_bib`) | a sample of 1,999 verses | 38,732 |
+
+- **Same shape as a Hebrew-sourced edition** (section above): `_index-heb_scg`, unit ids `scg:`, the layer's own `verse_map`, book files
+  named by the text's fingerprint. In a sample layer every verse outside the sample is an empty string; the manifest entry's `coverage`
+  gives the count.
+- **Whole target words.** The service was asked from both sides: from each Hebrew part for its target word, and from each target word
+  for its Hebrew part. It links the index's `tokens` (level-1 parts); a link is written on the part's stem piece (kind whole, stem or
+  fused, else its first piece). `srcOrd:_` = asked from the Hebrew side, the service gave the part no target word.
+- **Meta channels**: `method` (`l` per aligned entry); `conf` (2 = at least one link of the entry was given from both sides, 1 = from one
+  side only); `jev2`, per LINK `srcOrd:target:side:p[:k]` (side `b` = both sides, `h` = the Hebrew side only, `t` = the target side only;
+  `p` = the service's probability in hundredths; `k` = which part id of a joined token, 0-based); `tnone` (target positions the service
+  judged to render no Hebrew part); `hnone` (srcOrds linked from the target side that the service, asked from the Hebrew side, gave no
+  target word). For a stricter reference keep the links of side `b`: 56 to 61 % of the links.
+- **What is not in them.** The service ran on hebrew-nt-source v0.2 ids; links whose part changed up to v0.6 were left out when the ids
+  were carried (1.4 to 1.6 % of the links; the counts are in the manifest entry, `reference.carried`). A few links more could not be
+  written in this shape: 75 (Swahili ULB), 87 (Luganda), 22 and 9 (the samples), in verses whose Hebrew verse has no key of its own.
+- **Already read by us.** These layers were used many times as development and test material for our aligner and splits, so our
+  own figures against them are not independent of them.
+- **Licence: CC BY-SA 4.0**, the licence of each layer's text, not the CC BY 4.0 of the rest of this dataset (manifest entry `licence`).
+
 ## Files
 
 ```
@@ -183,6 +214,7 @@ _index/verses/<verse map>/<BOOK>.json     the edition's own verse label ("C:V") 
                                                   editions that have ONLY a full alignment, prefixed by "<dataset>/<layer id>"
 <iso[0]>/<iso>/_editions.json                     {edition: {verse_map, tokenizer_version, index}}: what a reader needs per edition
 <iso[0]>/<iso>/<edition>+llm+<name>/...           an LLM-checked layer, same shape; `srcOrd:_` = checked, renders nothing
+<iso[0]>/<iso>/<edition>+llm+jev2/...             a reference layer made by an LLM service (its own section above)
 <iso[0]>/<iso>/<edition>+parts/...                the same text with every word part linked, same shape; meta also has `low`
 manifest.json                             per edition: books (file names), methods, tokenizer_version, text licence pointer[, grain,
                                           parts (the target split, see below)]
@@ -349,4 +381,4 @@ but endings. Neither beat the better of `stem` and `fold` for any of these gold 
 Data: CC BY 4.0 — source analysis from MACULA Greek and Hebrew (Clear Bible, CC BY 4.0) through the spine and word-parts v1.1
 (CC BY 4.0, see its card). Alignment links are ours (CC BY 4.0 here, attribution: bcv-commons). The translation texts are NOT
 included; each edition's manifest entry points at its source and licence. `fold.py`, `fold.mjs`, `read_verse.*`: GPL-3.0-or-later
-(from github.com/bcv-commons/anaf, formerly lexeme-aligner). `bcv_tokenize.py`, `tokenize.js`: CC0 1.0 (bcv-commons/bibles).
+(from github.com/bcv-commons/anaf, formerly lexeme-aligner). The four `+llm+jev2` reference layers are CC BY-SA 4.0 (see their section). `bcv_tokenize.py`, `tokenize.js`: CC0 1.0 (bcv-commons/bibles).

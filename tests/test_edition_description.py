@@ -38,3 +38,16 @@ def test_stamp_ignores_description():
     a = {"editions": {"x": {"tag": "x"}}}
     b = {"editions": {"x": {"tag": "x", "description": "words"}}}
     assert ps.entry_sha(a) == ps.entry_sha(b) and ps.entry_sha(a) != ps.entry_sha({"editions": {"x": {"tag": "y"}}})
+
+
+def test_a_paid_reference_layer_says_what_it_is_and_how_much_it_covers():
+    e = {"source": "llm", "name": "jev2", "made_by": "an LLM service", "text": {"edition": "xxx_bib", "source": {}},
+         "coverage": {"verses": 1999, "kind": "a sample of verses; every other verse has an empty row"},
+         "index": "_index-heb_scg", "nt_source": {"edition": "heb_scg"}, "licence": "CC BY-SA 4.0"}
+    d = D.describe("xxx", "xxx-hm_bib+llm+jev2", e)
+    assert "REFERENCE alignment made by an LLM service; no person has checked it" in d
+    assert "A sample of 1,999 New Testament verses" in d and "Salkinson-Ginsburg" in d and "CC BY-SA 4.0" in d
+    e["coverage"] = {"verses": 7951, "kind": "whole New Testament"}
+    assert "The whole New Testament" in D.describe("xxx", "xxx-hm_bib+llm+jev2", e)
+    assert "language model" in D.describe("heb", "heb_scg+llm", {"source": "llm"})      # an older layer keeps its line
+

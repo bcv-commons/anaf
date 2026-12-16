@@ -122,12 +122,15 @@ HF_TIMEOUT = float(os.environ.get("ALIGNER_HF_TIMEOUT", "300"))   # seconds with
 def install_timeout(seconds: float = HF_TIMEOUT) -> None:
     """Give huggingface_hub's HTTP client a timeout (its default client has none). 2026-10-21: HF accepted a commit whose reply never
     came back and the push waited 22 min on a dead connection; with a timeout the request fails, `_retry_transient` re-sends it, and an
-    identical re-sent commit is a no-op on HF. Keeps the library's own request hook; idempotent."""
-    import httpx
+    identical re-sent commit is a no-op on HF. Keeps the library's own request hook; idempotent.
+    The client is made with the HTTP package the library itself uses (httpx2 since huggingface_hub 2; httpx before): with the other
+    one the library does not recognise its own redirect replies and a plain `file_exists` fails (found 2026-12-15, first publish
+    from a machine with the newer library)."""
     from huggingface_hub import set_client_factory
-    from huggingface_hub.utils._http import hf_request_event_hook
-    set_client_factory(lambda: httpx.Client(event_hooks={"request": [hf_request_event_hook]}, follow_redirects=True,
-                                            timeout=httpx.Timeout(seconds, connect=30.0)))
+    from huggingface_hub.utils import _http
+    hx = getattr(_http, "httpx2", None) or getattr(_http, "httpx")
+    set_client_factory(lambda: hx.Client(event_hooks={"request": [_http.hf_request_event_hook]}, follow_redirects=True,
+                                         timeout=hx.Timeout(seconds, connect=30.0)))
 
 
 def _retry_transient(fn, what: str, attempts: int = 6, base_delay: float = 5.0):
