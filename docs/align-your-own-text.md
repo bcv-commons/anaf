@@ -16,7 +16,11 @@ git clone https://github.com/bcv-commons/anaf.git
 cd anaf
 python3 -m venv .venv
 .venv/bin/pip install -e '.[publish]'
+.venv/bin/pip install eflomal
 ```
+
+The last line installs the statistical aligner. It is a separate program by other authors (GPL-3.0), and ours only runs its command
+`eflomal-align`. If you have it somewhere else, set `$ALIGNER_EFLOMAL` to its path.
 
 Tested on Linux with Python 3.12 and 3.14 (`pipeline/scripts/clean_install_test.sh`). On macOS with Apple clang, `eflomal` may need
 `brew install libomp` first.
@@ -207,7 +211,7 @@ TYPESAFE_API_KEY=apikey_... .venv/bin/lexeme-aligner align-text ... --force --je
 
 ## 7. Licences
 
-- **The code** is GPL-3.0 (because eflomal is GPL).
+- **The code** is MIT. `eflomal`, which you install yourself and we run as a separate program, is GPL-3.0.
 - **Your text and your output are yours.** Nothing is uploaded.
 - **The inputs** carry their own licences, recorded per file in `inputs.json`:
   - the spine and the word parts: CC BY 4.0 (MACULA, Clear Bible);

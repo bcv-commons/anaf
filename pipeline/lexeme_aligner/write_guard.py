@@ -18,8 +18,9 @@ Run a step under the guard:
 
     python -m lexeme_aligner.write_guard --allow OUT [--allow DIR ...] -- -m lexeme_aligner.run_pilot --method eflomal ...
 
-or set ALIGNER_GUARD_ALLOW=dir1:dir2 and call `install_from_env()`. Chain steps start no Python subprocesses (checked 2026-10-28), so
-guarding the step's interpreter covers the step. Not covered: writes made by C code that never passes through Python (eflomal's own
+or set ALIGNER_GUARD_ALLOW=dir1:dir2 and call `install_from_env()`. Chain steps start no Python subprocesses but one, so guarding
+the step's interpreter covers the step: since 2026-12-16 the statistical step runs the separate program `eflomal-align` (eflomal_cmd.py), which
+writes only the two link files we name (in the temp folder) and its own temp files. Not covered: writes made by C code that never passes through Python (eflomal's own
 binary writes only in the temp folder).
 """
 from __future__ import annotations

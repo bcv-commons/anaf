@@ -51,7 +51,8 @@ Notes on the steps:
 - **Step 1** reads the list of a language's editions from the catalogue of
   [bcv-commons/bibles](https://huggingface.co/datasets/bcv-commons/bibles) (a copy is in `config/dbt_catalog/`). The text
   stays at its origin: we keep a pin (`config/pins/<tag>.json`), not a published copy.
-- **Step 2** is [eflomal](https://github.com/robertostling/eflomal). It needs only the two texts, so it works for any
+- **Step 2** is [eflomal](https://github.com/robertostling/eflomal), a separate program (GPL-3.0) that we run by command
+  (`eflomal_cmd.py`) and never import. It needs only the two texts, so it works for any
   language. It samples, so two runs differ slightly; an edition can be run several times, and the number of runs that
   agree on a link is then published with it (`runs`).
 - **An edition with a partial Old Testament** (one to 38 books, and at least 20 New Testament books) is aligned New Testament first; what that alignment shows
@@ -281,7 +282,7 @@ installed beside anaf (`pip install -e ../lashon`). Their old names still work: 
 | front door | `cli.py`, `full_chain.py`, `onboard.py` (steps 1-3), `batch.py`, `onboard_catalog.py` |
 | texts | `cdn_source`, `helloao_source`, `dbt_source`, `openbible_source`, `catalog_source`, `text_input`; *lashon*: `usj_source`, `versification` |
 | source | `source_parts` (builds the parts spine), `hebrew_nt_source`; *lashon*: `hebrew_source` (reads a spine) |
-| alignment steps | `run_pilot`, `eflomal_align`, `gloss_align`, `span_extension`, `gapfill`, `residual_align`, `function_rule`, `nt_bridge`, `pool_priors` |
+| alignment steps | `run_pilot`, `eflomal_align`, `eflomal_cmd`, `gloss_align`, `span_extension`, `gapfill`, `residual_align`, `function_rule`, `nt_bridge`, `pool_priors` |
 | target parts | `target_parts`, `split_detect`, `target_split_check`; *lashon*: `split_format`, `split_gen`, `family_split/` |
 | outputs | `part_alignments`, `pa_fold` (published as `fold.py`), `parts_fold`, `export_lex`, `export_mwe`, `senses_attested`, `compact_align` (frozen format), `fullalign_build` |
 | grammar | `gram_struct`, `derive_typology`, `article_bound`, `constituent_order`; *lashon*: `typology`, `grambank_fetch` |

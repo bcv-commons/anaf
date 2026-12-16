@@ -1,6 +1,6 @@
 #!/bin/bash
 # Clean-install test (2026-10-29): what someone else does with a copy of this repo, in an empty folder.
-#   fresh copy -> new venv -> pip install -> lexeme-aligner fetch-inputs -> align-text on a public-domain sample (WEB: RUT JON MRK PHM)
+#   fresh copy -> new venv -> pip install (+ eflomal) -> lexeme-aligner fetch-inputs -> align-text on a public-domain sample (WEB: RUT JON MRK PHM)
 # and checks: the run record says ok, the write guard refused nothing, compact files exist, the copy's git status is clean.
 #
 #   pipeline/scripts/clean_install_test.sh                  clone the committed repo (origin, HEAD)
@@ -34,6 +34,7 @@ t0=$(date +%s)
 "$PY" -m venv "$W/venv"
 "$W/venv/bin/pip" install -q --upgrade pip
 "$W/venv/bin/pip" install -q -e "$W/src[publish]"
+"$W/venv/bin/pip" install -q eflomal                      # a separate program (GPL-3.0), installed by the user
 echo "[clean-install] installed in $(( $(date +%s) - t0 )) s"
 
 cd "$W"                                                  # not inside the copy: the commands must not depend on the working folder

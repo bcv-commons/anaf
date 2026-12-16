@@ -9,7 +9,8 @@ LLM only decides what is LEFT (`gap`, `gap-seeded`, `lexeme-grouped`), re-checks
 unsure of (`verify`), or — as a reference point — does the whole verse (`full`). The contract below is
 adapted from the ASV alignment project's (example/American-Standard-Version-Bible-Alignment-Data) rule
 ledger, minus everything English-specific: ids partitioned exactly once, four statuses, a free-text `note`
-naming the competing reading instead of a confidence grade.
+naming the competing reading instead of a confidence grade. That project's code is MIT (Copyright (c) 2026 OpenBible.info
+contributors); its notice is in THIRD_PARTY_NOTICES.md.
 
 A `Packet` is one API call's worth of work. Verse-level strategies emit one packet per verse; the
 `lexeme-grouped` strategy emits one packet per lexeme chunk whose `members` are verse-level packets.

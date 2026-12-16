@@ -187,11 +187,11 @@ def edition_links(t_toks: dict[int, list[str]], r_toks: dict[int, list[str]],
     """ONE eflomal run over every verse both editions have (source=T, target=R), symmetrized with the same
     grow-diag-final-and the main chain uses; returned as {ref: {r_idx: {t_idx, ...}}} — the direction
     `project_span` needs. `t_toks`/`r_toks` are {encoded verse ref: token list} as `build_corpus` yields
-    (lowercased here). `aligner_factory` defaults to eflomal's Aligner; injectable for offline tests.
+    (lowercased here). `aligner_factory` defaults to eflomal_cmd.Aligner (runs `eflomal-align`); injectable for offline tests.
     Callers running next to other eflomal jobs should set OMP_NUM_THREADS themselves (eflomal is OpenMP)."""
     from lexeme_aligner.eflomal_align import _grow_diag_final_and
     if aligner_factory is None:
-        from eflomal import Aligner as aligner_factory  # noqa: N813
+        from lexeme_aligner.eflomal_cmd import Aligner as aligner_factory  # noqa: N813
     refs = [r for r in t_toks if r in r_toks and t_toks[r] and r_toks[r]]
     if not refs:
         return {}

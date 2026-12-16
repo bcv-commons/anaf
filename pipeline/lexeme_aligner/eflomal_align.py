@@ -6,7 +6,7 @@ exactly the noise the plain IBM-1 tail had. Strong's-anchored (source token = th
 on the whole corpus at once. Optionally seeded with LEXICAL PRIORS (e.g. our gloss high-confidence
 alignments) → semi-supervised.
 
-eflomal is a build-time C tool (like the pkf converter) driven from Python; never a runtime dep.
+eflomal is a separate program (GPL-3.0), run by command with files in and files out (eflomal_cmd.py).
 Aligns the FULL corpus in one call, then we symmetrize fwd+rev with grow-diag-final-and.
 """
 from __future__ import annotations
@@ -17,7 +17,7 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
-from eflomal import Aligner
+from lexeme_aligner.eflomal_cmd import Aligner      # runs the separate program `eflomal-align`; eflomal (GPL) is never imported
 
 
 @dataclass

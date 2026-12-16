@@ -128,6 +128,7 @@ For work on the aligner itself, or to rebuild a language as we do:
 git clone https://github.com/bcv-commons/lashon.git      # language analysis + the base layer anaf imports
 git clone https://github.com/bcv-commons/anaf.git && cd anaf
 python3 -m venv .venv && .venv/bin/pip install -e ../lashon && .venv/bin/pip install -e '.[ingest,publish]'
+.venv/bin/pip install eflomal             # the statistical aligner: a separate program (GPL-3.0), needs a C compiler
 .venv/bin/lexeme-aligner run fra          # one language: fetch its editions, align, write local files
 .venv/bin/lexeme-aligner publish --iso fra    # a dry run; nothing is pushed without --push
 ```
@@ -137,7 +138,9 @@ where each comes from. Tests: `.venv/bin/pip install pytest`, then `.venv/bin/py
 
 ## Licences
 
-- **Code:** GPL-3.0-or-later (the statistical aligner we build on, eflomal, is GPL).
+- **Code:** MIT ([LICENSE](LICENSE); notices of adapted code in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). The statistical
+  step runs [eflomal](https://github.com/robertostling/eflomal), a separate GPL-3.0 program that you install yourself. Versions up to
+  v0.4.0 were published under GPL-3.0-or-later.
 - **Data:** per dataset, as in the table. The alignment data holds links, counts and word forms, never the running text of
   a translation. Each manifest points to the source and licence of every text.
 - **Sources:** the Hebrew and Greek analysis is MACULA (Clear Bible, CC BY 4.0). Credit MACULA when you publish

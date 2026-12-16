@@ -380,5 +380,5 @@ but endings. Neither beat the better of `stem` and `fold` for any of these gold 
 
 Data: CC BY 4.0 — source analysis from MACULA Greek and Hebrew (Clear Bible, CC BY 4.0) through the spine and word-parts v1.1
 (CC BY 4.0, see its card). Alignment links are ours (CC BY 4.0 here, attribution: bcv-commons). The translation texts are NOT
-included; each edition's manifest entry points at its source and licence. `fold.py`, `fold.mjs`, `read_verse.*`: GPL-3.0-or-later
+included; each edition's manifest entry points at its source and licence. `fold.py`, `fold.mjs`, `read_verse.*`: MIT
 (from github.com/bcv-commons/anaf, formerly lexeme-aligner). The four `+llm+jev2` reference layers are CC BY-SA 4.0 (see their section). `bcv_tokenize.py`, `tokenize.js`: CC0 1.0 (bcv-commons/bibles).
