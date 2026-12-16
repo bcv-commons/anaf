@@ -35,6 +35,8 @@ typology = ["lang2vec", "setuptools<81"]  # typology.py (Step 2) — lang2vec st
 translit = ["uroman"]                     # M4 (2026-09-27) — gloss_align.romanize()'s target-side
                                           # romanization for the name-transliteration prior (MIT); the
                                           # prior falls back to a no-op if this extra isn't installed
+ja = ["fugashi", "unidic-lite"]           # ja_split (2026-12-15): Japanese word parts as a bcv-split file (MIT + BSD-3-Clause;
+                                          # UniDic under BSD/LGPL/GPL). `sudachipy sudachidict-core` (Apache-2.0) for --segmenter sudachi
 
 [project.scripts]
 lexeme-aligner = "lexeme_aligner.cli:main"   # run | batch | grammar | publish | status | eval | text-strip | align-text | fetch-inputs | split-detect | ...
