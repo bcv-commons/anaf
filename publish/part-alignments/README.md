@@ -106,7 +106,7 @@ This dataset replaces compact-alignments, which is frozen since 2026-11-23: it g
 notice (the removal announced for 2026-12-04 is put off, with no new date); please use this dataset for new work. Clients that need
 compact's word-level shape can make it from these files with the fold library (`fold.py` / `fold.mjs`, below).
 
-**Editions still on whole words.** 17 editions (of 2,378) are still `"grain": "word"`; `manifest.json` marks each one. They will be
+**Editions still on whole words.** 17 editions (of 2,392) are still `"grain": "word"`; `manifest.json` marks each one. They will be
 re-run on the parts, and each entry is replaced when that happens.
 
 ## Stems only, and the version with every part (`+parts`)

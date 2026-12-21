@@ -1,6 +1,6 @@
 # How the alignments are made
 
-State of 2026-12-08. This page describes the pipeline as it runs today: what goes in, the steps, what comes out, how it
+State of 2026-12-17. This page describes the pipeline as it runs today: what goes in, the steps, what comes out, how it
 is published, and what a clone needs. To use the published data you need none of this: see the [README](../README.md).
 To align one text of your own, see [align-your-own-text.md](align-your-own-text.md).
 
@@ -178,6 +178,9 @@ No language model is part of the chain. Two optional uses exist, each for single
   (`align-text --jev`, TypeSafe's Jev model; paid, with a spending cap). Its result is a separate layer,
   `<edition>+llm+<name>`, published in part-alignments and in full-alignments-llm.
 - The rules given to the model are published in alignment-conventions.
+- Four reference layers of the Hebrew-sourced New Testament (`<edition>+llm+jev2`; Swahili twice, Ganda, Ndebele) come from the
+  same service: whole New Testaments or samples of 1,999 verses, made to measure our links against. No person has checked them.
+  They are published in part-alignments only, under CC BY-SA 4.0 (the licence stands in each manifest entry).
 
 A layer is published only where the text's licence, or an agreement with its owner, allows it.
 

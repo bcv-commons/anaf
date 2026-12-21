@@ -2,7 +2,7 @@
 
 What our published data promises, and what we deliberately do not collapse. These decisions shape the schemas. The five
 principles were written for the lexicon dataset (lexeme-alignments) in 2026; section 2 says how they hold for the
-per-verse dataset (part-alignments). State of 2026-12-08.
+per-verse dataset (part-alignments). State of 2026-12-17.
 
 ## 1. The five principles
 

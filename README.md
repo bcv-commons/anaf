@@ -1,6 +1,6 @@
 # anaf
 
-Word alignments between Bible translations and the Hebrew and Greek texts they translate, for 1,808 languages, and the
+Word alignments between Bible translations and the Hebrew and Greek texts they translate, for 1,809 languages, and the
 code that makes them. Everything is published as open data on Hugging Face under
 [`bcv-commons`](https://huggingface.co/bcv-commons).
 
@@ -22,7 +22,7 @@ others) are where an idea is measured first; the gain that counts is what then r
   measurement there.
 - **Confidence on every link, not pass or fail.** Every measured signal (how many runs agree, how many methods agree, a word-kind
   mismatch, a trust score) is published beside the link, so a user can choose how strict to be.
-- **The language analysis is moving to its own project**, [lashon](https://github.com/bcv-commons/lashon): one versioned
+- **The language analysis has its own project**, [lashon](https://github.com/bcv-commons/lashon): one versioned
   description ("kit") per language, open also to texts other than the Bible. anaf keeps the alignments and applies the kits.
   The source side (Hebrew and Greek analysis) is [geza](https://github.com/bcv-commons/geza).
 
@@ -32,10 +32,11 @@ You need no installation and no clone: the datasets are plain files.
 
 ### Which words render this verse: `part-alignments`
 
-For every edition (2,386 texts in 1,808 languages), verse by verse: each **part** of each Greek or Hebrew word (stem,
+For every edition (2,392 entries in 1,809 languages), verse by verse: each **part** of each Greek or Hebrew word (stem,
 ending, prefix) linked to the words of the translation. Every edition's entry carries a plain-language `description` of what it
 is: which text, which books, linked to which source, by whole words or by word parts. For Swahili, Ganda, Ndebele and Zinza the
-New Testament is also linked to a Hebrew translation of it (Salkinson-Ginsburg), part to part.
+New Testament is also linked to a Hebrew translation of it (Salkinson-Ginsburg), part to part. Four entries with `+llm+jev2` in
+their id are reference layers made by a paid LLM service, not by our aligner, and not checked by a person (the card says more).
 [**bcv-commons/part-alignments**](https://huggingface.co/datasets/bcv-commons/part-alignments), CC BY 4.0.
 
 Part of one verse, as the dataset's own reader prints it:
@@ -73,13 +74,13 @@ Schema, the Strong's number bridge and worked examples: [publish/lexeme-alignmen
 ### All datasets
 
 Each has a card in `publish/<name>/README.md` (the same text as on Hugging Face) and a `manifest.json` that lists what
-is in it. The manifests are the current record; counts here are of 2026-12-11.
+is in it. The manifests are the current record; counts here are of 2026-12-17.
 
 | Dataset | What it holds | Licence |
 |---|---|---|
-| [part-alignments](https://huggingface.co/datasets/bcv-commons/part-alignments), with [-meta](https://huggingface.co/datasets/bcv-commons/part-alignments-meta) and [-extra](https://huggingface.co/datasets/bcv-commons/part-alignments-extra) | per verse, source word parts linked to target words; method and trust per link in `-meta`, the residual layer in `-extra` | CC BY 4.0 |
+| [part-alignments](https://huggingface.co/datasets/bcv-commons/part-alignments), with [-meta](https://huggingface.co/datasets/bcv-commons/part-alignments-meta) and [-extra](https://huggingface.co/datasets/bcv-commons/part-alignments-extra) | per verse, source word parts linked to target words; method and trust per link in `-meta`, the residual layer in `-extra` | CC BY 4.0; the four `+llm+jev2` layers CC BY-SA 4.0 |
 | [lexeme-alignments](https://huggingface.co/datasets/bcv-commons/lexeme-alignments) | per language, the renderings of each lexeme | CC0 |
-| [senses-attested](https://huggingface.co/datasets/bcv-commons/senses-attested) | the renderings of each Hebrew lexeme per sense of the UBS Dictionary of Biblical Hebrew (536 languages) | CC BY-SA 4.0 |
+| [senses-attested](https://huggingface.co/datasets/bcv-commons/senses-attested) | the renderings of each Hebrew lexeme per sense of the UBS Dictionary of Biblical Hebrew (537 languages) | CC BY-SA 4.0 |
 | [aligned-mwe](https://huggingface.co/datasets/bcv-commons/aligned-mwe) | lexemes rendered by a phrase of several words | CC0 |
 | [full-alignments-manual](https://huggingface.co/datasets/bcv-commons/full-alignments-manual), [-manual-sa](https://huggingface.co/datasets/bcv-commons/full-alignments-manual-sa) | alignments made by people (Clear, HELFI, Door43 and others), converted to one format | CC BY 4.0, CC BY-SA 4.0 |
 | [full-alignments-llm](https://huggingface.co/datasets/bcv-commons/full-alignments-llm) | alignments checked verse by verse by a language model | CC0 |
