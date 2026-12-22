@@ -17,6 +17,7 @@ from pathlib import Path
 
 COMMAND = "eflomal-align"
 ENV = "ALIGNER_EFLOMAL"
+MODEL_ENV = "ALIGNER_EFLOMAL_MODEL"   # 1 = IBM1 (no word-order model), 2 = + HMM, 3 = + fertility; unset = eflomal's own default
 _HELP = ("The statistical step needs the program `eflomal-align`. It is separate software (GPL-3.0); install it with "
          "`pip install eflomal` into this Python environment, or set $ALIGNER_EFLOMAL to its path. "
          "See docs/align-your-own-text.md, section 1.")
@@ -49,6 +50,11 @@ class Aligner:
                "-f", str(links_filename_fwd), "-r", str(links_filename_rev)]
         if priors_input is not None:
             cmd += ["-p", priors_input.name]
+        model = os.environ.get(MODEL_ENV)
+        if model:
+            if model not in ("1", "2", "3"):
+                raise ValueError(f"${MODEL_ENV} = {model}: must be 1, 2 or 3")
+            cmd += ["-m", model]
         if not quiet:
             cmd.append("-v")
         done = subprocess.run(cmd)

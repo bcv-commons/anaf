@@ -766,6 +766,7 @@ def main(argv: list[str] | None = None) -> int:
         **({"split_detect": detected["record"]} if detected else {}),
         **({"runs": args.runs} if args.runs > 1 else {}),
         **({"eflomal_prior_file": _file_entry(args.eflomal_prior_file)} if args.eflomal_prior_file else {}),
+        **({"eflomal_model": os.environ["ALIGNER_EFLOMAL_MODEL"]} if os.environ.get("ALIGNER_EFLOMAL_MODEL") else {}),
         "source_parts": ({**_file_entry(args.source_parts), "word_spine": str(word_spine)} if word_spine is not None
                          else {"used": False, "why": source_parts_off}),
         "data": {**{k: _file_entry(fp) for k, fp in inputs.items()}, **more_inputs(env, bridge, word_spine is not None)},

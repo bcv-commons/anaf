@@ -76,3 +76,20 @@ def test_our_code_never_imports_eflomal():
     bad = [str(f.relative_to(ROOT)) for d in ("pipeline/lexeme_aligner", "pipeline/scripts", "pipeline/split_engine", "tests")
            for f in (ROOT / d).rglob("*.py") if re.search(r"^\s*(from|import)\s+eflomal\b(?!_)", f.read_text(encoding="utf-8"), re.M)]
     assert bad == []
+
+
+def test_model_only_when_asked(command, tmp_path, monkeypatch):
+    import json
+    d = _files(tmp_path)
+    monkeypatch.delenv(ec.MODEL_ENV, raising=False)
+    with open(d / "s") as s, open(d / "t") as t:
+        ec.Aligner().align(s, t, d / "f", d / "r")
+    assert "-m" not in json.loads(command.read_text())["args"]
+    monkeypatch.setenv(ec.MODEL_ENV, "1")
+    with open(d / "s") as s, open(d / "t") as t:
+        ec.Aligner().align(s, t, d / "f", d / "r")
+    a = json.loads(command.read_text())["args"]
+    assert a[a.index("-m") + 1] == "1"
+    monkeypatch.setenv(ec.MODEL_ENV, "4")
+    with open(d / "s") as s, open(d / "t") as t, pytest.raises(ValueError):
+        ec.Aligner().align(s, t, d / "f", d / "r")
