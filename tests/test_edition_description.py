@@ -51,3 +51,11 @@ def test_a_paid_reference_layer_says_what_it_is_and_how_much_it_covers():
     assert "The whole New Testament" in D.describe("xxx", "xxx-hm_bib+llm+jev2", e)
     assert "language model" in D.describe("heb", "heb_scg+llm", {"source": "llm"})      # an older layer keeps its line
 
+
+
+def test_a_full_letters_layer_by_a_model_says_how_it_was_made_and_checked():
+    entry = {"source": "llm", "name": "letters", "made_by": "made by a model (Claude); no person has checked it",
+             "text": {"edition": "xyz_bib", "source": {}}, "books": {f"B{i}": "" for i in range(66)}, "licence": "CC BY-SA 4.0"}
+    d = D.describe("swh", "xyz_bib+llm+letters", entry)
+    assert "made by a model (Claude)" in d and "no person has checked it" in d
+    assert "whole Bible (66 books)" in d and "meta channel `letters`" in d and "CC BY-SA 4.0" in d

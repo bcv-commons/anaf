@@ -58,6 +58,13 @@ def describe(iso: str, edition: str, entry: dict, measured_on: dict | None = Non
             title = _titles().get(tsrc.get("edition", "")) if tsrc.get("provider") == "bible.helloao.org" else None
             name = (title or {}).get("englishName") or (title or {}).get("name") or f"text {entry['text'].get('edition', '')}"
             cov = entry.get("coverage") or {}
+            if entry.get("name") == "letters":            # a full alignment by a model through a subscription, marked in letters (2026-12-29)
+                n = len(entry.get("books") or {})
+                scope = "the whole Bible (66 books)" if n == 66 else f"{n} books"
+                lic = f" Licence of this layer: {entry['licence']}." if entry.get("licence") else ""
+                return (f"{language_name(iso, title)}: {name}, an alignment {entry['made_by']}. {scope[0].upper() + scope[1:]}, linked to the "
+                        f"Hebrew Bible and the Greek New Testament, part by part on the source side, by whole words on the target side, with "
+                        f"the letters inside each word that render each source part (meta channel `letters`).{lic}")
             scope = (f"a sample of {cov['verses']:,} New Testament verses (every other verse is empty)" if "sample" in cov.get("kind", "")
                      else "the whole New Testament")
             nts = (entry.get("nt_source") or {}).get("edition")

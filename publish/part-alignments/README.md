@@ -198,6 +198,20 @@ better edition.
   own figures against them are not independent of them.
 - **Licence: CC BY-SA 4.0**, the licence of each layer's text, not the CC BY 4.0 of the rest of this dataset (manifest entry `licence`).
 
+## A full alignment made by a model, marked in letters (`+llm+letters`)
+
+`s/swh/swh_bib+llm+letters` is a full alignment of the whole Bible of the Kiswahili Contemporary Version (`swh_bib`), made by a language
+model (Claude, through a Claude subscription), not by our aligner: **no person has checked it.** For every part of every source word
+the model said which letters of which Swahili word render it, so the layer does not depend on any cut of the Swahili words.
+
+- **Same shape as a main edition**: `_index`, the text's own `verse_map`, book files named by the text's fingerprint. The main file links
+  units to whole target words; `u:_` = the model says nothing in the verse renders the unit.
+- **Meta channel `letters`**: `u:j@a-b` = letters a..b-1 (counted in code points) of target word j render unit u. Channel `lost`: units
+  whose letters the model named but which are not in that word (no link written; 78 in the whole Bible).
+- **How far it has been checked**: its choice of WORDS was compared with links by another model (Jev) in part of the New Testament; no
+  person has checked it; the letter ranges inside words have not been judged. The Old Testament has had no outside check.
+- Licence: CC BY-SA 4.0, the licence of its text.
+
 ## Files
 
 ```
