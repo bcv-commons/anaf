@@ -214,22 +214,25 @@ PARTS = "parts"                              # OUT/parts/{usj,out,priors}: the p
 
 
 def plan_parts(usj: Path, edition: str, iso: str, out: Path, scope: str, bridge: bool, lang_name: str | None,
-               split: Path, index_root: Path | None = None, word_spine: Path | None = None, mark: str = "",
-               prior_file: Path | None = None) -> list[tuple[str, list[str], dict]]:
+               split: Path | None, index_root: Path | None = None, word_spine: Path | None = None, mark: str = "",
+               prior_file: Path | None = None, join: Path | None = None) -> list[tuple[str, list[str], dict]]:
     """[(step name, [module, args...], extra env)] for alignment by word parts — pure, the tests call it. `index_root`: as in plan().
     `word_spine` (part to part, 2026-11-29): the steps run on SOURCE parts too (the run's env carries the parts spine, as full_chain's
     target-parts route on source parts): the view's links are folded to the edition's tokens in OUT (source positions stay parts-spine
     positions), then to the word view in OUT/words (parts_fold); OUT/part-alignments is written from OUT (source part -> target part,
     both first-class) and compact is its fold, on the word spine. `prior_file` (align-text --eflomal-prior-file, experimental): extra
-    eflomal LEX priors for the eflomal step(s), run_pilot's TSV (source strong, target part, weight), e.g. a first pass's sure pairs."""
+    eflomal LEX priors for the eflomal step(s), run_pilot's TSV (source strong, target part, weight), e.g. a first pass's sure pairs.
+    `join` (align-text --join, 2026-12-30): a joined-units table in place of `split`: the view's units are runs of whole tokens
+    (target_parts.write_view), the priors take every unit as content, and the edition is marked j (joined) instead of m."""
     view, vout, priors = out / PARTS / "usj", out / PARTS / "out", out / PARTS / "priors"
     venv = {"ALIGNER_OUT": str(vout)}
     common = ["--iso", edition, "--publish-iso", iso, "--usj-dir", str(view), "--out", str(vout)]
     name = ["--lang-name", lang_name] if lang_name else []
     pilot = ["lexeme_aligner.run_pilot", *common, *name]
     efl = ["--eflomal-prior-file", str(prior_file)] if prior_file else []
+    by = ["--join", str(join)] if join is not None else ["--split", str(split)]
     steps: list[tuple[str, list[str], dict]] = [
-        ("parts-view", ["lexeme_aligner.target_parts", "view", "--usj", str(usj), "--split", str(split), "--view", str(view)], {})]
+        ("parts-view", ["lexeme_aligner.target_parts", "view", "--usj", str(usj), *by, "--view", str(view)], {})]
     if bridge:
         steps += [("eflomal-nt", [*pilot, "--method", "eflomal", "--nt", *efl], venv),
                   ("eflomal-ot", [*pilot, "--method", "eflomal", "--ot", "--nt-bridge", *efl], venv)]
@@ -237,7 +240,7 @@ def plan_parts(usj: Path, edition: str, iso: str, out: Path, scope: str, bridge:
         steps += [("eflomal", [*pilot, "--method", "eflomal", scope, *efl], venv)]
     steps += [
         ("part-priors", ["lexeme_aligner.target_parts", "priors", "--tag", edition, "--iso", iso, "--view-out", str(vout), "--view", str(view),
-                         "--split", str(split), "--lex-root", str(priors)], venv),
+                         *([] if join is not None else ["--split", str(split)]), "--lex-root", str(priors)], venv),
         ("gloss", [*pilot, "--method", "gloss", scope], dict(venv, ALIGNER_LEX_ROOT=str(priors))),
         ("spanext", ["lexeme_aligner.span_extension", *common, scope, "--methods", "eflomal,gloss"], venv),
         ("gapfill", ["lexeme_aligner.gapfill", *common, scope, "--methods", "eflomal,gloss,spanext"], venv),
@@ -249,7 +252,9 @@ def plan_parts(usj: Path, edition: str, iso: str, out: Path, scope: str, bridge:
     from lexeme_aligner.compact_align import marked_edition
     compact = ["lexeme_aligner.compact_align", "--iso", edition, "--publish-iso", iso, "--usj-dir", str(usj), "--methods", _RESOLVE_METHODS,
                "--publish", str(out / "compact"), "--index-root", str(index_root or out / "compact" / INDEX),
-               "--morphed", "--parts-pin", str(out / "parts-pin.json"), *(["--edition", marked_edition(edition, iso, mark)] if mark else [])]
+               *([] if join is not None else ["--morphed"]), "--parts-pin", str(out / "parts-pin.json"),
+               *(["--edition", marked_edition(edition, iso, "j" + mark)] if join is not None
+                 else (["--edition", marked_edition(edition, iso, mark)] if mark else []))]
     if word_spine is None:
         return steps + [("compact", [*compact, "--out-dir", str(out)], {})]
     steps += [
@@ -257,7 +262,8 @@ def plan_parts(usj: Path, edition: str, iso: str, out: Path, scope: str, bridge:
                         "--iso", edition, "--tag", edition, "--word-spine", str(word_spine)], {}),
         ("part-alignments", ["lexeme_aligner.part_alignments", "--iso", edition, "--publish-iso", iso, "--usj-dir", str(usj),
                              "--out-dir", str(out), "--dest", str(out / PART_ALIGNMENTS), "--methods", _RESOLVE_METHODS,
-                             "--edition", marked_edition(edition, iso, "m" + mark), "--entry-extra", str(out / "parts-entry.json")], {}),
+                             "--edition", marked_edition(edition, iso, ("j" if join is not None else "m") + mark),
+                             "--entry-extra", str(out / "parts-entry.json")], {}),
         ("compact", [*compact, "--out-dir", str(out / WORDS), "--from-parts", str(out / PART_ALIGNMENTS)],
          {"ALIGNER_SPINE_DB": str(word_spine)}),
     ]
@@ -630,6 +636,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--split", default=None, help="align by word parts: a bcv-split words.parquet made for this text, `auto` = the "
                     "language's published split (fetch-inputs --split), or `detect` = generate one from the language's family template and "
                     "use it only if the gold-free check says it helps; output is the morphed edition <iso>-m_<rest>")
+    ap.add_argument("--join", type=Path, default=None, help="align by JOINED units: a joined-units table made for this text (units.tsv: "
+                    "verse, first, last; units.json beside it is checked when present), each listed run of tokens one unit for the aligner, "
+                    "links written back as token spans; excludes --split; output is the edition marked j, <iso>-j_<rest>")
     ap.add_argument("--detect-books", default=None, help="with --split detect: the sample books (default: the NT when >= 20 books, else all)")
     ap.add_argument("--pool", default="auto", help="the language's published lexeme-alignments partition lends eflomal priors and the "
                     "gloss seed (default auto: fetch-inputs' copy in --data, else this checkout's; none published = the text alone), or a "
@@ -711,6 +720,27 @@ def main(argv: list[str] | None = None) -> int:
             split_pin = {**split_pin, "link": "stems"}
     elif args.link:
         raise SystemExit("align-text: --link needs --split")
+    join, join_pin = None, None
+    if args.join:
+        if split or args.split:
+            raise SystemExit("align-text: --join and --split exclude each other")
+        if not args.edition.lower().startswith(args.iso.lower()):
+            raise SystemExit(f"align-text: with --join the edition id must start with the iso ({args.iso}_...): it is marked {args.iso}-j_...")
+        join = args.join.expanduser().resolve()
+        if not join.is_file():
+            raise SystemExit(f"align-text: no joined-units table {join}")
+        if getattr(args, "jev", None):
+            raise SystemExit("align-text: --jev is not made for a joined view (--join)")
+        join_pin = {"format": "joined-units", "file": join.name, "sha256": sha256(join)}
+        meta = join.with_name("units.json")
+        if meta.is_file():
+            m = json.loads(meta.read_text(encoding="utf-8"))
+            from lexeme_aligner.usj_source import TOKENIZER_VERSION
+            if m.get("sha256") and m["sha256"] != join_pin["sha256"]:
+                raise SystemExit(f"align-text: {join.name} is not the file {meta.name} describes (sha256)")
+            if m.get("tokenizer_version") not in (None, TOKENIZER_VERSION):
+                raise SystemExit(f"align-text: the table was made with tokenizer {m['tokenizer_version']}, this is {TOKENIZER_VERSION}")
+            join_pin.update({k: m[k] for k in ("tokenizer_version", "units", "joined units", "tokens") if k in m})
     if args.runs < 1:
         raise SystemExit("align-text: --runs must be at least 1")
     word_spine = None
@@ -724,12 +754,12 @@ def main(argv: list[str] | None = None) -> int:
                              + "; or pass --no-source-parts")
         word_spine = data_inputs(env)["spine"].resolve()
         env.update(ALIGNER_SPINE_DB=str(args.source_parts), ALIGNER_WORD_SPINE_DB=str(word_spine))
-    if args.eflomal_prior_file and not split:
+    if args.eflomal_prior_file and not (split or join):
         raise SystemExit("align-text: --eflomal-prior-file is for the parts route (--split) only")
     if args.eflomal_prior_file and not args.eflomal_prior_file.is_file():
         raise SystemExit(f"align-text: no prior file {args.eflomal_prior_file}")
-    if split:
-        pool, pool_rec = None, {"used": False, "why": "--split: the parts route takes part-level priors from its own view"}
+    if split or join:
+        pool, pool_rec = None, {"used": False, "why": ("--join" if join else "--split") + ": the parts route takes part-level priors from its own view"}
     else:
         pool, pool_rec = resolve_pool(None if args.no_pool else args.pool, args.iso, args.edition, data, args.pool_exclude)
     vers = versification_choice(args.versification, usj)
@@ -743,6 +773,11 @@ def main(argv: list[str] | None = None) -> int:
             (rd / "parts-entry.json").write_text(json.dumps({"parts": split_pin}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             rsteps = plan_parts(usj, args.edition, args.iso, rd, scope, bridge, args.lang_name, split, out / "compact" / INDEX, word_spine,
                                 mark, args.eflomal_prior_file)
+        elif join:
+            (rd / "parts-pin.json").write_text(json.dumps(join_pin, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            (rd / "parts-entry.json").write_text(json.dumps({"joined": join_pin}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            rsteps = plan_parts(usj, args.edition, args.iso, rd, scope, bridge, args.lang_name, None, out / "compact" / INDEX, word_spine,
+                                mark, args.eflomal_prior_file, join=join)
         else:
             rsteps = plan(usj, args.edition, args.iso, rd, scope, bridge, args.lang_name, pool, out / "compact" / INDEX, word_spine, mark)
         renv = dict(step_env(rd, data), **nt_env)
@@ -763,6 +798,7 @@ def main(argv: list[str] | None = None) -> int:
                  **({"source": str(given), "source_sha256": text_input.source_digest(given)} if usj != given else {})},
         "scope": scope.lstrip("-"), "nt_bridge": bridge, "pool": pool_rec, "versification": vers, "nt_source": nt_rec,
         **({"split": {"path": str(split), "pin": split_pin}} if split else {}),
+        **({"joined": {"path": str(join), "pin": join_pin}} if join else {}),
         **({"split_detect": detected["record"]} if detected else {}),
         **({"runs": args.runs} if args.runs > 1 else {}),
         **({"eflomal_prior_file": _file_entry(args.eflomal_prior_file)} if args.eflomal_prior_file else {}),

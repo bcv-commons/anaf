@@ -21,6 +21,16 @@ Since 2026-10-26 the analysis may also be a split file in the standard format (`
 Zinza, pinned as a local file with `"format": "bcv-split"`). There a part's class comes from its `slot` (prefix/suffix/infix -> `affix`,
 a function part for `content_priors`; stem -> `stem`), a tone part has no letters and is left out, a `whole` row (also the never-split
 words, `p_split` 0) keeps the word whole, and `p_split`, when the file has it, is the threshold as above.
+
+JOINED UNITS (2026-12-30, lashon's request on the owner's yes; first text Mon, mnwpdv). The other way round: for a text whose tokens are
+SHORTER than its words (Mon writes U+200B at syllables, and the tokenizer cuts Myanmar script per syllable), a joined-units table
+(`units.tsv`: verse "GEN 1:1" as usj_source reads it, before any verse mapping; first, last = token places from 0, both ends included,
+neighbours only; only units of two tokens or more) makes each listed run of tokens ONE unit of the view, and the steps run on it as on
+any parts view. Since the tokenizer would cut a unit written together again, every unit of a joined view is written in a private
+one-to-one letter code (`_join_letters.json`: each letter of the text -> a Yi syllable, U+A000 on, a script the tokenizer never cuts);
+the code never leaves the view: `fold` maps a unit back to all its tokens (t_idx = first..last, written as a span "4-6" downstream) and
+re-renders the target from the real tokens; no `t_parts` (no part channel: joining and parts exclude each other for an edition).
+`_units.json` keeps [token, null] for a single token and gains [first, null, last] for a joined unit. Without a table nothing changes.
 """
 from __future__ import annotations
 
@@ -140,6 +150,56 @@ VIEW_MAP = "_units.json"
 VIEW_ROOT = Path("pipeline/work/parts-view")      # <tag>/usj (the view) and <tag>/out (the steps' raw output, folded into OUT)
 
 
+JOIN_MAP, JOIN_LETTERS, JOIN_BASE = "_joined.json", "_join_letters.json", 0xA000   # Yi syllables A000-A48C: letters, never cut
+
+
+def load_joins(table: Path | str) -> dict[tuple, list[tuple[int, int]]]:
+    """A joined-units table -> {(book, chapter, verse): [(first, last), ...]} (lashon's units.tsv; see the module's docstring)."""
+    out: dict[tuple, list[tuple[int, int]]] = collections.defaultdict(list)
+    lines = Path(table).read_text(encoding="utf-8").splitlines()
+    if not lines or lines[0].split("\t")[:3] != ["verse", "first", "last"]:
+        raise SystemExit(f"target_parts: {table} is not a joined-units table (header verse, first, last)")
+    for n, line in enumerate(lines[1:], 2):
+        if not line.strip():
+            continue
+        verse, first, last = line.split("\t")[:3]
+        book, _, cv = verse.partition(" ")
+        ch, _, vs = cv.partition(":")
+        f, l = int(first), int(last)
+        if l <= f:
+            raise SystemExit(f"target_parts: {table} line {n}: a unit is two tokens or more (first < last)")
+        out[(book, int(ch), int(vs))].append((f, l))
+    for k, us in out.items():
+        us.sort()
+        if any(a[1] >= b[0] for a, b in zip(us, us[1:])):
+            raise SystemExit(f"target_parts: {table}: overlapping units in {k}")
+    return dict(out)
+
+
+def view_verse_joined(book: str, ch: int, vs: int, text: str, joins: dict[tuple, list], code: dict[str, str]) -> tuple[str, list[list]]:
+    """One verse of a joined view: (text whose tokens are the units, each written in the letter code; unit -> [token, None] or
+    [first, None, last]). Refuses a unit outside the verse's tokens: the table was made for another text or tokenizer."""
+    from lexeme_aligner.usj_source import tokenize
+    toks = tokenize(text)
+    runs = {f: l for f, l in joins.get((book, ch, vs), ())}
+    if runs and max(runs.values()) >= len(toks):
+        raise SystemExit(f"target_parts: joined unit past the end of {book} {ch}:{vs} ({len(toks)} tokens): another text or tokenizer")
+    units, umap, i = [], [], 0
+    while i < len(toks):
+        l = runs.get(i, i)
+        units.append("".join(code[c] for c in "".join(toks[i:l + 1])))
+        umap.append([i, None] if l == i else [i, None, l])
+        i = l + 1
+    if tokenize(" ".join(units)) != units:
+        raise SystemExit(f"target_parts: the joined view of {book} {ch}:{vs} does not tokenize back to its units")
+    return " ".join(units), umap
+
+
+def unit_tokens(entry) -> list[tuple[int, int | None]]:
+    """A `_units.json` entry -> [(token, part), ...]: [t, part] is one, [first, None, last] a joined unit's tokens (part None)."""
+    return [(t, None) for t in range(entry[0], entry[2] + 1)] if len(entry) == 3 else [(entry[0], entry[1])]
+
+
 def view_verse(book: str, ch: int, vs: int, text: str, parts: dict[tuple, dict]) -> tuple[str, list[tuple[int, int | None]]]:
     """One verse of the parts view: (text whose tokens are the units, unit -> (token, part)). A word with a split becomes its parts,
     others stay whole, a verse number is left out. Falls back to the whole tokens when the units would not tokenize back to
@@ -187,14 +247,29 @@ def unit_words(view_dir: Path, parts: dict[tuple, dict]) -> dict[tuple, list[dic
     return out
 
 
-def write_view(usj_dir: Path, view_dir: Path, parts: dict[tuple, dict]) -> dict:
+def write_view(usj_dir: Path, view_dir: Path, parts: dict[tuple, dict], joins: dict[tuple, list] | None = None) -> dict:
     """Write the parts view of an ingested edition: one USJ per book with the same file name and verse structure, whose verse
     texts are the units (view_verse), plus `_units.json` {BOOK: {"C:V": [[token, part|null], ...]}} to fold links back with.
-    Every per-edition step of the chain runs on it unchanged; `fold()` maps their output to the real tokens."""
-    from lexeme_aligner.usj_source import read_verse_ranges
+    Every per-edition step of the chain runs on it unchanged; `fold()` maps their output to the real tokens.
+    With `joins` (load_joins) the view is a JOINED view instead (view_verse_joined; `parts` unused): `_join_letters.json` holds the
+    letter code, `_joined.json` the count of units, and the table's every verse must be a verse of the text."""
+    from lexeme_aligner.usj_source import read_verse_ranges, tokenize
     view_dir = Path(view_dir)
     view_dir.mkdir(parents=True, exist_ok=True)
     maps: dict = {}
+    code: dict[str, str] = {}
+    if joins is not None:
+        texts = {}
+        for usj in sorted(Path(usj_dir).glob("*.json")):
+            num, _, rest = usj.stem.partition("-")
+            if num.isdigit():
+                texts.update({(rest[:3], ch, vs): info["text"] for (ch, vs), info in read_verse_ranges(usj).items()})
+        if missing := sorted(set(joins) - set(texts)):
+            raise SystemExit(f"target_parts: the joined-units table names verses the text does not have: {missing[:5]}")
+        letters = sorted({c for t in texts.values() for w in tokenize(t) for c in w})
+        if len(letters) > 0xA48C - JOIN_BASE + 1:
+            raise SystemExit(f"target_parts: {len(letters)} letters do not fit the joined view's letter code")
+        code = {c: chr(JOIN_BASE + i) for i, c in enumerate(letters)}
     for usj in sorted(Path(usj_dir).glob("*.json")):
         num, _, rest = usj.stem.partition("-")
         if not num.isdigit():
@@ -209,13 +284,19 @@ def write_view(usj_dir: Path, view_dir: Path, parts: dict[tuple, dict]) -> dict:
                 para = {"type": "para", "marker": "p", "content": []}
                 content.append(para)
                 cur_ch = ch
-            text, umap = view_verse(book, ch, vs, info["text"], parts)
+            text, umap = (view_verse_joined(book, ch, vs, info["text"], joins, code) if joins is not None
+                          else view_verse(book, ch, vs, info["text"], parts))
             ve = info["verse_end"]
             para["content"] += [{"type": "verse", "marker": "v", "number": str(vs) if ve == vs else f"{vs}-{ve}"}, " " + text + " "]
             bmap[f"{ch}:{vs}"] = [list(u) for u in umap]
         (view_dir / usj.name).write_text(json.dumps({"type": "USJ", "version": "3.0", "content": content}, ensure_ascii=False),
                                          encoding="utf-8")
     (view_dir / VIEW_MAP).write_text(json.dumps(maps, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    if joins is not None:
+        (view_dir / JOIN_LETTERS).write_text(json.dumps({c: x for c, x in code.items()}, ensure_ascii=False), encoding="utf-8")
+        (view_dir / JOIN_MAP).write_text(json.dumps({"units": sum(len(u) for v in maps.values() for u in v.values()),
+                                                     "joined": sum(1 for v in maps.values() for u in v.values() for e in u if len(e) == 3)}),
+                                         encoding="utf-8")
     return maps
 
 
@@ -236,6 +317,7 @@ def fold(tag: str, view_out: Path, out: Path, view_dir: Path, usj_dir: Path, met
     from lexeme_aligner.usj_source import read_verse_ranges, tokenize
     from lexeme_aligner.versification import remapper
     maps = json.loads((Path(view_dir) / VIEW_MAP).read_text(encoding="utf-8"))
+    joined = (Path(view_dir) / JOIN_MAP).exists()         # a joined view: units are runs of whole tokens, no t_parts
     books = sorted(maps)
     if trefs is None:                                     # spine verse -> the edition verse each jsonl record was aligned against
         trefs = {(r.book, r.ch, r.v): r.tref for r in build_corpus(books, Path(view_dir), HebrewSource(), remapper(tag, Path(view_dir)))}
@@ -270,24 +352,26 @@ def fold(tag: str, view_out: Path, out: Path, view_dir: Path, usj_dir: Path, met
                             if umap is None or toks is None or any(u >= len(umap) for u in p.get("t_idx") or ()):
                                 stats["dropped"] += 1
                                 continue
-                            units = [tuple(umap[u]) for u in p["t_idx"]]
+                            units = ([tp for u in p["t_idx"] for tp in unit_tokens(umap[u])] if joined
+                                     else [tuple(umap[u]) for u in p["t_idx"]])
                             through_part = any(pt is not None for _t, pt in units)
                             p = dict(p, t_idx=sorted({t for t, _ in units}),
-                                     t_parts=sorted([t, pt] for t, pt in units),
+                                     **({} if joined else {"t_parts": sorted([t, pt] for t, pt in units)}),
                                      # the units as the aligner saw them (the parts' letters): what `pairs` counts (part_alignments)
                                      **({"t_units": p["target"]} if through_part and isinstance(p.get("target"), str) else {}),
                                      target=" ".join(toks[t] for t in sorted({t for t, _ in units})))
                             if isinstance(p.get("prior"), str) and p["prior"].startswith("spanext") and (mm := _PRIOR_POS.search(p["prior"])):
                                 u = int(mm.group(1))
                                 if u < len(umap):
-                                    p["prior"] = p["prior"][:mm.start()] + f":{umap[u][0]}"
+                                    p["prior"] = p["prior"][:mm.start()] + f":{umap[u][0]}"     # a joined unit: its first token
                             dst.append(p)
                             stats[m if dst is pairs else m + "_held"] += 1
                     if r.get("llm_none") and umap is not None:      # an LLM cell's target units that render nothing (jev_check):
                         nones = {u for u in r["llm_none"] if u < len(umap)}  # a token only when every unit of it was said to
                         units_of_tok = collections.defaultdict(set)
-                        for u, (t, _pt) in enumerate(umap):
-                            units_of_tok[t].add(u)
+                        for u, e in enumerate(umap):
+                            for t, _pt in (unit_tokens(e) if joined else [tuple(e)]):
+                                units_of_tok[t].add(u)
                         r = dict(r, llm_none=sorted(t for t, us in units_of_tok.items() if us <= nones))
                     w.write(json.dumps(dict(r, pairs=pairs, **({"held": held} if held else {})), ensure_ascii=False) + "\n")
     return stats
@@ -318,7 +402,7 @@ def content_priors(tag: str, publish_iso: str, view_out: Path, view_dir: Path, a
         trefs = {(r.book, r.ch, r.v): r.tref for r in build_corpus(sorted(maps), Path(view_dir), HebrewSource(), remapper(tag, Path(view_dir)))}
     cls: dict[tuple, str] = {}
     word_cls: dict[tuple, set] = collections.defaultdict(set)
-    for r in _rows(analysis):
+    for r in (_rows(analysis) if analysis is not None else ()):      # a joined view has no analysis: every unit is content
         cls[(r["book"], r["chapter"], r["verse"], r["i"], r["part"])] = r["class"]
         word_cls[(r["book"], r["chapter"], r["verse"], r["i"])].add(r["class"])
     content = {r["lexeme"] for r in pq.read_table(PRIOR_PACK, columns=["lexeme", "keyness"]).to_pylist() if r["keyness"] is not None}
@@ -335,7 +419,7 @@ def content_priors(tag: str, publish_iso: str, view_out: Path, view_dir: Path, a
                         stats["skipped"] += 1
                         continue
                     key = (r["book"],) + tuple(tref)
-                    ks = [cls.get(key + (t, pt)) if pt is not None else (word_cls.get(key + (t,)) or {"noun"}) for t, pt in (umap[u] for u in p["t_idx"])]
+                    ks = [cls.get(key + (t, pt)) if pt is not None else (word_cls.get(key + (t,)) or {"noun"}) for t, pt in (umap[u][:2] for u in p["t_idx"])]
                     if any((k & FUNCTION_CLASSES) if isinstance(k, set) else (k in FUNCTION_CLASSES) for k in ks):
                         stats["skipped"] += 1
                         continue
@@ -371,18 +455,24 @@ def split_mismatch(split: Path, usj_dir: Path) -> dict[str, tuple[str | None, st
 def main(argv: list[str] | None = None) -> int:
     """The parts route's own steps, for align-text to run under the write guard:
         view   --usj REAL --split FILE --view DIR           write the parts view of the text
+        view   --usj REAL --join TABLE --view DIR           write a JOINED view (joined-units table; no --split)
         priors --tag T --iso ISO --view-out D --view DIR --split FILE --lex-root DIR    gloss priors from the view's eflomal links
         fold   --tag T --view-out D --out OUT --view DIR --usj REAL [--methods a,b]      map the view's links back to the real tokens"""
     import argparse
     ap = argparse.ArgumentParser(prog="python -m lexeme_aligner.target_parts")
     ap.add_argument("cmd", choices=["view", "priors", "fold"])
-    for f in ("--usj", "--split", "--view", "--view-out", "--out", "--lex-root"):
+    for f in ("--usj", "--split", "--join", "--view", "--view-out", "--out", "--lex-root"):
         ap.add_argument(f, type=Path)
     ap.add_argument("--tag"); ap.add_argument("--iso"); ap.add_argument("--methods", default="eflomal,gloss,spanext,gapfill,residual,fnrule")
     ap.add_argument("--min-p-split", type=float, default=0.9)
     ap.add_argument("--link", choices=LINKS, default=None, help="view: every part (default) or the content parts only")
     a = ap.parse_args(argv)
-    if a.cmd == "view":
+    if a.cmd == "view" and a.join:
+        if a.split:
+            raise SystemExit("target_parts view: --join and --split exclude each other")
+        maps = write_view(a.usj, a.view, {}, load_joins(a.join))
+        print(f"[target_parts] joined view: {sum(len(v) for v in maps.values())} verses -> {a.view}", file=sys.stderr)
+    elif a.cmd == "view":
         maps = write_view(a.usj, a.view, load_parts(a.split, a.min_p_split, a.link))
         print(f"[target_parts] view: {sum(len(v) for v in maps.values())} verses -> {a.view}", file=sys.stderr)
     elif a.cmd == "priors":

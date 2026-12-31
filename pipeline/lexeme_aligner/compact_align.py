@@ -898,7 +898,9 @@ SAFE_EDITION = re.compile(r"[A-Za-z0-9_.\-]+")    # 2026-10-09: "HAUBIB (Hausa C
 
 
 EDITION_MARKS = {"m": "morphed: aligned by word parts (prefixes, stem, tone, suffixes); the meta `parts` channel + manifest `parts` pin",
-                 "h": "NT aligned against a Hebrew NT (bcv-commons/hebrew-nt-source, e.g. heb_scg) instead of the Greek NT; manifest `nt_source`"}
+                 "h": "NT aligned against a Hebrew NT (bcv-commons/hebrew-nt-source, e.g. heb_scg) instead of the Greek NT; manifest `nt_source`",
+                 "j": "joined: runs of target tokens joined into one unit for the aligner (a joined-units table, align-text --join); "
+                      "links are token spans; manifest `joined` pin"}
 
 
 def marked_edition(edition: str, iso: str, mark: str) -> str:
