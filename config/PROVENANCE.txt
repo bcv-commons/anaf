@@ -859,3 +859,9 @@ config/language-switches/hbo_kinds.tsv.gz  (2026-12-11)
            (datasets/macula/data/clause-flat-2026-12-09b/part-context-6/parts.parquet, sha256 590fb4aadff2..., side tanakh)
   sha256:  d4df10d2807f...
   used by: lexeme_aligner.kind_mismatch (source kinds on the Hebrew Bible route), as hbo_finite_verbs.txt.gz is by language_switches
+
+pipeline/vendor/shared-ids/v0.5/numbers/ (2026-12-31): bcv-commons/shared-ids (HF dataset, geza), tag v0.5 = revision
+  9844f4f8e77242033867f38a8391cfd2f98e2171, CC BY 4.0. Three files, sums pinned in config/geza_numbers.json and checked on read:
+  dictionary_words.tsv d2190aaf3f7d…, written_forms.tsv 8836c3d196f9…, macula_number_fixes.tsv 1610305597f4…. Git-ignored.
+  Read by lexeme_aligner.geza_numbers: our lexeme ids <-> geza's dictionary numbers (language, number, letter) for kits and
+  feedback files (owner 2026-12-31, level a; geza's answer _exchange/geza-to-anaf/2026-12-31-1602-...). Nothing published from it yet.

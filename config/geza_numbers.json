@@ -1,0 +1,13 @@
+{
+  "_doc": "geza's dictionary numbers for source words (owner 2026-12-31: standardize on geza's ids; level a = kits and feedback files). Pinned files of bcv-commons/shared-ids, read by lexeme_aligner.geza_numbers; moving the pin is a deliberate edit here and a PROVENANCE line.",
+  "dataset": "bcv-commons/shared-ids",
+  "tag": "v0.5",
+  "revision": "9844f4f8e77242033867f38a8391cfd2f98e2171",
+  "licence": "CC BY 4.0 (versions up to v0.4 were CC BY-SA; geza 2026-12-31)",
+  "local": "pipeline/vendor/shared-ids/v0.5",
+  "files": {
+    "numbers/dictionary_words.tsv": "d2190aaf3f7dfea292e01c4df1c0d1f1eedd2a422a858e41d3ac5f3ef67ec890",
+    "numbers/written_forms.tsv": "8836c3d196f98b9f826a540e260d11b997919358611d7dfe070d5ff83e9333e3",
+    "numbers/macula_number_fixes.tsv": "1610305597f4e83e33b5ac32f2f606d47b7b5874447d46c9a3708c0c5318ad2b"
+  }
+}
