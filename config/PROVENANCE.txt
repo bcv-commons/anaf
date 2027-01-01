@@ -879,3 +879,6 @@ lexibank word lists (CC BY 4.0), fetched 2027-01-01 to pipeline/vendor/lexibank-
   transnewguineaorg e0385b85b0e8b64f7c6ef2a3d5b68fe667a93571, bowernpny 0641c6a23e908e4a34eee834e0903e78d4781048 (read by features/dual:
   dual pronouns); abvdoceanic 2220f31b2761f9ecb2081a2beace37d775e9bfbc, abvd 007d0c41ef4232cca80151a0a303d6255d952ad9 (not used:
   no dual entries). Forms not republished.
+
+Grambank v1.0 (CC BY 4.0), commit 9e0f34194224204fa6a2058a2c12d43923e8715f, fetched 2027-01-01 to pipeline/vendor/grambank-v1.0-download-2027-01-01/
+  (values, languages, parameters; git-ignored). Read by pipeline/work/features/batch2 and verbs: choice of languages for the feature votes.

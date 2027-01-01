@@ -159,3 +159,4 @@ config/family-internal
 pipeline/vendor/hebrew-nt-pieces-model/
 pipeline/vendor/numbered-trees-v0.6/
 pipeline/vendor/lexibank-download-2027-01-01/
+pipeline/vendor/grambank-v1.0-download-2027-01-01/
