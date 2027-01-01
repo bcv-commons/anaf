@@ -53,6 +53,7 @@ pipeline/vendor/hebrew-clause-layout/
 pipeline/vendor/language-analysis/
 pipeline/vendor/aramaic-hebrew-equivalents/
 pipeline/vendor/shared-ids/
+pipeline/vendor/kinbank-download-2027-01-01/
 # bcv-query word-parts (HF, CC BY 4.0): Greek + Hebrew source parts, pinned by tag + revision + sha256 in config/PROVENANCE.txt
 pipeline/vendor/word-parts/
 # copied-in spine.db / hbo.db — provided out-of-band, never committed
@@ -156,3 +157,5 @@ pipeline/generated-splits/
 config/family-internal/
 config/family-internal
 pipeline/vendor/hebrew-nt-pieces-model/
+pipeline/vendor/numbered-trees-v0.6/
+pipeline/vendor/lexibank-download-2027-01-01/

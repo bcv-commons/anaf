@@ -865,3 +865,17 @@ pipeline/vendor/shared-ids/v0.5/numbers/ (2026-12-31): bcv-commons/shared-ids (H
   dictionary_words.tsv d2190aaf3f7d…, written_forms.tsv 8836c3d196f9…, macula_number_fixes.tsv 1610305597f4…. Git-ignored.
   Read by lexeme_aligner.geza_numbers: our lexeme ids <-> geza's dictionary numbers (language, number, letter) for kits and
   feedback files (owner 2026-12-31, level a; geza's answer _exchange/geza-to-anaf/2026-12-31-1602-...). Nothing published from it yet.
+
+pipeline/vendor/kinbank-download-2027-01-01/repo (2027-01-01): github.com/kinbank/kinbank, commit 925cc0e702ae5481cfe0088aaa0e69c3991000f3
+  (2026-08-03), CC BY 4.0 (LICENSE in the repo; each form cites its own source in cldf/forms.csv `Source`). Git-ignored, untrusted
+  download (read with python3 -I). Read by pipeline/work/features/siblings/ to find languages whose sibling words split by birth order
+  (older / younger) and which of our linked forms are which, for feature 3 of lashon's list (owner's go 2027-01-01). Kinbank's forms
+  are not republished; what reaches geza is a value per form with Kinbank + its cited source named.
+
+numbered-trees v0.6 (geza, bcv-commons/numbered-trees, CC BY 4.0), revision f8e697eb559811fe21b2fc5f6114d542a46b9fed, fetched 2027-01-01 to
+  pipeline/vendor/numbered-trees-v0.6/ (tanakh/words.parquet f24da30baf723845, greek-nt/words.parquet 6556439bb04e43eb; git-ignored).
+  Read by pipeline/work/features/dual (person and number of the source's pronouns).
+lexibank word lists (CC BY 4.0), fetched 2027-01-01 to pipeline/vendor/lexibank-download-2027-01-01/ (git-ignored; cldf tables only):
+  transnewguineaorg e0385b85b0e8b64f7c6ef2a3d5b68fe667a93571, bowernpny 0641c6a23e908e4a34eee834e0903e78d4781048 (read by features/dual:
+  dual pronouns); abvdoceanic 2220f31b2761f9ecb2081a2beace37d775e9bfbc, abvd 007d0c41ef4232cca80151a0a303d6255d952ad9 (not used:
+  no dual entries). Forms not republished.
